@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Neuralis Technologies - State of the art cybernetic enhancements and neural interface solutions. Upgrade your biology.">
+    <title>NEURALIS // Cybernetic Augmentations</title>
+    <!-- Google Fonts: Orbitron, Share Tech Mono, Rajdhani -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Cyberpunk/Futuristic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-theme">
+
+    <!-- Cyber Boot Screen / Loader -->
+    <div id="loader-overlay" class="loader-overlay">
+        <div class="loader-content">
+            <div class="glitch-text" data-text="NEURALIS SYS BOOT">NEURALIS SYS BOOT</div>
+            <div class="terminal-boot-log" id="boot-log">
+                <!-- Javascript will inject line boot sequence here -->
+            </div>
+            <div class="loader-progress-container">
+                <div class="loader-progress-bar" id="boot-progress"></div>
+            </div>
+            <button id="initialize-system-btn" class="cyber-btn hidden">INITIALIZE SYSTEM LINK</button>
+        </div>
+    </div>
+
+    <!-- Background Cyber Grid and Particles -->
+    <div class="grid-background"></div>
+    <div class="scanline"></div>
+    <div class="cyber-particles" id="particles-container"></div>
+
+    <!-- Alert Banner / Hazard Mode Overlay (hidden by default) -->
+    <div id="hazard-overlay" class="hazard-overlay"></div>
+
+    <!-- Header Navigation -->
+    <header class="cyber-header">
+        <div class="header-logo">
+            <span class="glitch-logo" data-text="NEURALIS">NEURALIS</span>
+            <span class="sys-status-label">// SECURE_SYS.01</span>
+        </div>
+        <nav class="cyber-nav">
+            <ul>
+                <li><a href="#hero" class="active"><i class="fa-solid fa-house-chimney-window"></i> HOME</a></li>
+                <li><a href="#augment-sec"><i class="fa-solid fa-microchip"></i> AUGMENTS</a></li>
+                <li><a href="#calibration-sec"><i class="fa-solid fa-sliders"></i> CALIBRATION</a></li>
+                <li><a href="#terminal-sec"><i class="fa-solid fa-terminal"></i> TERMINAL</a></li>
+            </ul>
+        </nav>
+        <div class="header-widgets">
+            <!-- Audio Toggle Synth -->
+            <button id="sound-toggle" class="widget-btn" title="Toggle Neural Synth Sound">
+                <i class="fa-solid fa-volume-xmark" id="sound-icon"></i>
+                <span class="btn-label">AUDIO OFF</span>
+            </button>
+            <!-- Network status -->
+            <div class="network-status">
+                <div class="status-indicator-dot blinking"></div>
+                <div class="status-details">
+                    <span class="status-title">LINK STATUS</span>
+                    <span class="status-ms" id="ping-ms">42ms</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-info">
+                <div class="section-badge"><i class="fa-solid fa-shield-halved"></i> TRANS-HUMAN ACCESS AUTHORIZED</div>
+                <h1 class="hero-title">
+                    UPGRADE YOUR<br>
+                    <span class="highlight-text">BIOLOGICAL CORES</span>
+                </h1>
+                <p class="hero-description">
+                    Integrating quantum neural processing with biological matrices. Access state-of-the-art cybernetic limbs, ocular heads-up displays, and nano-fluid regeneration cells.
+                </p>
+
+                <!-- Live Telemetry HUD widget -->
+                <div class="hud-telemetry-panel cyber-panel">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-gauge-high"></i> BIOMETRIC FEEDBACK HUD</span>
+                        <span class="panel-subtitle">LIVE SYNAPSE DELAY</span>
+                    </div>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-item">
+                            <span class="telemetry-label">NEURAL INTEGRITY</span>
+                            <span class="telemetry-value" id="telemetry-integrity">99.8%</span>
+                            <div class="telemetry-bar-bg">
+                                <div class="telemetry-bar-fill" style="width: 99.8%"></div>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="telemetry-label">HEART SYNC FREQ</span>
+                            <span class="telemetry-value" id="telemetry-heart">72 BPM</span>
+                            <div class="telemetry-bar-bg">
+                                <div class="telemetry-bar-fill heart-bar" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="telemetry-label">NANO-REPAIR RATE</span>
+                            <span class="telemetry-value" id="telemetry-nano">4.8 ml/s</span>
+                            <div class="telemetry-bar-bg">
+                                <div class="telemetry-bar-fill" style="width: 48%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#augment-sec" class="cyber-btn primary-glow">AUGMENT CORE</a>
+                    <a href="#terminal-sec" class="cyber-btn secondary-btn">OPEN CORE CLI</a>
+                </div>
+            </div>
+
+            <!-- Interactive Cyborg Blueprint Model -->
+            <div class="hero-visual">
+                <div class="cyber-model-container">
+                    <div class="blueprint-frame">
+                        <img src="cyborg_schema.jpg" alt="Cybernetic Cyborg Blueprint" class="cyborg-image" id="cyborg-blueprint">
+                        <div class="hud-overlay-svg-container">
+                            <!-- Hotspot markers -->
+                            <div class="hotspot" style="top: 22%; left: 49.5%;" data-augment="cerebral">
+                                <div class="pulse-ring"></div>
+                                <div class="hotspot-dot"></div>
+                            </div>
+                            <div class="hotspot" style="top: 30%; left: 54.5%;" data-augment="ocular">
+                                <div class="pulse-ring"></div>
+                                <div class="hotspot-dot"></div>
+                            </div>
+                            <div class="hotspot" style="top: 36%; left: 49.5%;" data-augment="synapse">
+                                <div class="pulse-ring"></div>
+                                <div class="hotspot-dot"></div>
+                            </div>
+                            <div class="hotspot" style="top: 50%; left: 45%;" data-augment="subdermal">
+                                <div class="pulse-ring"></div>
+                                <div class="hotspot-dot"></div>
+                            </div>
+                            <div class="hotspot" style="top: 60%; left: 24%;" data-augment="bionic">
+                                <div class="pulse-ring"></div>
+                                <div class="hotspot-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hotspot Info Display Card -->
+                    <div class="hotspot-details-panel cyber-panel" id="hotspot-details">
+                        <div class="panel-header">
+                            <span class="panel-title" id="hotspot-title">CEREBRAL INTERFACE v4</span>
+                            <span class="panel-subtitle" id="hotspot-tag">NEURAL LINK</span>
+                        </div>
+                        <div class="panel-body">
+                            <p id="hotspot-desc">Select a glowing node on the blueprint schema to view active augmentation stats and cybernetic modifications.</p>
+                            <div class="hotspot-stats" id="hotspot-stats-box" style="display: none;">
+                                <div class="stat-row">
+                                    <span class="stat-label">BIOMECHANICAL COMPATIBILITY:</span>
+                                    <span class="stat-value" id="hotspot-stat-compat">98%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">POWER INTAKE:</span>
+                                    <span class="stat-value" id="hotspot-stat-power">0.8W</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">REACTION LATENCY:</span>
+                                    <span class="stat-value" id="hotspot-stat-latency">&lt;0.1ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Product Catalog & Interactive Specs Calibration -->
+        <section id="augment-sec" class="augment-section">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="neon-number">01 /</span> CYBERNETIC CATALOGUE</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="augment-grid">
+                <!-- Card 1 -->
+                <div class="augment-card cyber-panel-hover" data-category="cerebral">
+                    <div class="card-glow-bg"></div>
+                    <div class="card-badge">CEREBRAL</div>
+                    <div class="card-img-placeholder"><i class="fa-solid fa-brain-circuit card-cyber-icon"></i></div>
+                    <h3 class="card-title">Synaptic Overdrive Link</h3>
+                    <p class="card-desc">Overclocks cerebral pathways, increasing processing speeds and response times under extreme tactical situations.</p>
+                    <div class="card-specs">
+                        <div class="spec-bar"><span class="lbl">COGNITION</span><span class="bar" style="--w: 94%"></span></div>
+                        <div class="spec-bar"><span class="lbl">THERMALS</span><span class="bar" style="--w: 42%"></span></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="cyber-btn sm-btn install-btn" data-augment-name="Synaptic Overdrive Link">INSTALL AUGMENT</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="augment-card cyber-panel-hover" data-category="ocular">
+                    <div class="card-glow-bg"></div>
+                    <div class="card-badge">OCULAR</div>
+                    <div class="card-img-placeholder"><i class="fa-solid fa-eye card-cyber-icon"></i></div>
+                    <h3 class="card-title">Retinal Spectrum Analyzer</h3>
+                    <p class="card-desc">Enables multispectral vision (infrared, thermal, electromagnetic) combined with real-time target trajectory mapping HUD.</p>
+                    <div class="card-specs">
+                        <div class="spec-bar"><span class="lbl">RESOLUTION</span><span class="bar" style="--w: 88%"></span></div>
+                        <div class="spec-bar"><span class="lbl">POWER EFF.</span><span class="bar" style="--w: 70%"></span></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="cyber-btn sm-btn install-btn" data-augment-name="Retinal Spectrum Analyzer">INSTALL AUGMENT</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="augment-card cyber-panel-hover" data-category="subdermal">
+                    <div class="card-glow-bg"></div>
+                    <div class="card-badge">ARMOR</div>
+                    <div class="card-img-placeholder"><i class="fa-solid fa-shield card-cyber-icon"></i></div>
+                    <h3 class="card-title">Graphene Subdermal Mesh</h3>
+                    <p class="card-desc">Flexible carbon atom lattice injected beneath epidermis, absorbing kinetic force, bullet impact, and high temperature blasts.</p>
+                    <div class="card-specs">
+                        <div class="spec-bar"><span class="lbl">DEFLECTION</span><span class="bar" style="--w: 90%"></span></div>
+                        <div class="spec-bar"><span class="lbl">FLEXIBILITY</span><span class="bar" style="--w: 60%"></span></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="cyber-btn sm-btn install-btn" data-augment-name="Graphene Subdermal Mesh">INSTALL AUGMENT</button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="augment-card cyber-panel-hover" data-category="bionic">
+                    <div class="card-glow-bg"></div>
+                    <div class="card-badge">BIONIC</div>
+                    <div class="card-img-placeholder"><i class="fa-solid fa-hand-fist card-cyber-icon"></i></div>
+                    <h3 class="card-title">Myoelectric Servo Actuator</h3>
+                    <p class="card-desc">Bionic limbs embedded with titanium rods and heavy electromagnets, providing immense grip and lift strengths.</p>
+                    <div class="card-specs">
+                        <div class="spec-bar"><span class="lbl">TORQUE</span><span class="bar" style="--w: 96%"></span></div>
+                        <div class="spec-bar"><span class="lbl">WEIGHT</span><span class="bar" style="--w: 55%"></span></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="cyber-btn sm-btn install-btn" data-augment-name="Myoelectric Servo Actuator">INSTALL AUGMENT</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calibration Section -->
+        <section id="calibration-sec" class="calibration-section">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="neon-number">02 /</span> CALIBRATE MATRIX</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="calibration-container">
+                <div class="calibration-controls cyber-panel">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-sliders"></i> SIGNAL OPTIMIZER</span>
+                        <span class="panel-subtitle">ADJUST CYBERNETIC CALIBRATION</span>
+                    </div>
+                    <div class="panel-body sliders-group">
+                        <div class="slider-item">
+                            <div class="slider-lbl-box">
+                                <span class="slider-lbl">SYNAPTIC PULSE RATIO</span>
+                                <span class="slider-val" id="sync-pulse-val">120 Hz</span>
+                            </div>
+                            <input type="range" id="sync-pulse-slider" min="20" max="300" value="120" class="cyber-slider">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-lbl-box">
+                                <span class="slider-lbl">AMPLITUDE SYNC</span>
+                                <span class="slider-val" id="sync-amp-val">0.5 V</span>
+                            </div>
+                            <input type="range" id="sync-amp-slider" min="10" max="100" value="50" class="cyber-slider">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-lbl-box">
+                                <span class="slider-lbl">COHERENCE FREQUENCY</span>
+                                <span class="slider-val" id="sync-freq-val">4.5 GHz</span>
+                            </div>
+                            <input type="range" id="sync-freq-slider" min="10" max="100" value="45" class="cyber-slider">
+                        </div>
+
+                        <div class="calibration-actions">
+                            <button id="optimize-btn" class="cyber-btn primary-glow"><i class="fa-solid fa-bolt"></i> RUN SYNC CALIBRATION</button>
+                            <button id="reset-sliders-btn" class="cyber-btn secondary-btn">RESET</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neural Waveform Visualizer Screen -->
+                <div class="visualizer-hud cyber-panel">
+                    <div class="panel-header">
+                        <span class="panel-title"><i class="fa-solid fa-wave-square"></i> WAVEFORM HARMONICS</span>
+                        <span class="panel-subtitle">LIVE SYNAPSE CALIBRATION GRAPH</span>
+                    </div>
+                    <div class="panel-body visualizer-body">
+                        <canvas id="waveform-canvas" width="600" height="250"></canvas>
+                        <div class="visualizer-overlay-stats">
+                            <div class="v-stat"><span class="l">SYNC</span><span class="v" id="v-sync-pct">92%</span></div>
+                            <div class="v-stat"><span class="l">BANDWIDTH</span><span class="v" id="v-bandwidth">3.2 Gb/s</span></div>
+                            <div class="v-stat"><span class="l">THERMAL THRESHOLD</span><span class="v text-safe" id="v-temp">NORMAL (37.2°C)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Command-Line Console Section -->
+        <section id="terminal-sec" class="terminal-section">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="neon-number">03 /</span> NEURALIS SYSTEM CORE SHELL</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="cyber-terminal cyber-panel">
+                <div class="terminal-header">
+                    <div class="terminal-controls-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="terminal-title">SYSADMIN_SHELL@NEURALIS-CORE-V1</span>
+                    <span class="terminal-net">IP: 192.808.2.99 // PORT: 9002</span>
+                </div>
+                <div class="terminal-body" id="terminal-screen">
+                    <div class="term-line output-line text-yellow">NEURALIS OS version 7.1-x86_64 loaded.</div>
+                    <div class="term-line output-line">Type 'help' to see lists of active terminal overrides.</div>
+                    <div class="term-line input-row">
+                        <span class="terminal-prompt">&gt;</span>
+                        <input type="text" id="terminal-input" placeholder="Enter system bypass command..." autofocus autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="footer-top">
+            <div class="footer-col brand-col">
+                <span class="logo">NEURALIS</span>
+                <p class="desc">A global leader in biotechnology and human-cybernetic interface engineering. We shape the trans-human future.</p>
+            </div>
+            <div class="footer-col links-col">
+                <span class="col-title">SYSTEM DIR</span>
+                <ul>
+                    <li><a href="#hero">Neural Link Home</a></li>
+                    <li><a href="#augment-sec">Cybernetic Models</a></li>
+                    <li><a href="#calibration-sec">Neural Tuning</a></li>
+                    <li><a href="#terminal-sec">Console Access</a></li>
+                </ul>
+            </div>
+            <div class="footer-col telemetry-col">
+                <span class="col-title">FIRMWARE UPDATE</span>
+                <div class="firmware-box">
+                    <span class="lbl">VER: 9.18-CORE</span>
+                    <span class="val text-cyan">SYSTEM OK</span>
+                </div>
+                <p class="small-text">Biometric signals encoded using 512-bit quantum hashing.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NEURALIS TECHNOLOGIES Inc. All neural configurations reserved. Under Cyber-Security Act Section 90.</p>
+            
+        </div>
+    </footer>
+
+    <!-- Notification panel (installed augments) -->
+    <div id="cyber-toast" class="cyber-toast hidden">
+        <div class="toast-icon"><i class="fa-solid fa-microchip"></i></div>
+        <div class="toast-content">
+            <div class="toast-title">AUGMENT INSTALLED</div>
+            <div class="toast-message" id="toast-message">Cerebral interface successfully calibrated.</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
